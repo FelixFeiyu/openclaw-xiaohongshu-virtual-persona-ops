@@ -1,0 +1,14 @@
+# 本地运行与隐私（勿提交）
+identity/
+skills/xiaohongshu-mcp/bin/cookies.json
+skills/xiaohongshu-mcp/bin/cookies.json.bak.*
+*.sock
+nohup.out
+.openclaw/logs/
+logs/
+agents/*/sessions/*.jsonl
+agents/*/sessions/*.jsonl.*
+**/__pycache__/
+*.pyc
+.env
+.env.*

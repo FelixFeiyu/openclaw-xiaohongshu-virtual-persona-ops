@@ -1,0 +1,284 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.3.13",
+    "lastTouchedAt": "2026-03-31T03:42:04.631Z"
+  },
+  "wizard": {
+    "lastRunAt": "2026-03-21T05:33:24.772Z",
+    "lastRunVersion": "2026.3.13",
+    "lastRunCommand": "onboard",
+    "lastRunMode": "local"
+  },
+  "auth": {
+    "profiles": {
+      "anthropic:default": {
+        "provider": "anthropic",
+        "mode": "api_key"
+      }
+    }
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "anthropic": {
+        "baseUrl": "https://api.anthropic.com",
+        "api": "anthropic-messages",
+        "authHeader": true,
+        "apiKey": "<your-anthropic-api-key>",
+        "models": [
+          {
+            "id": "claude-opus-4-6",
+            "name": "Claude Opus 4.6",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 1000000,
+            "maxTokens": 32768
+          }
+        ]
+      },
+      "google": {
+        "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+        "apiKey": "<your-gemini-api-key>",
+        "api": "openai-completions",
+        "authHeader": true,
+        "models": [
+          {
+            "id": "gemini-3.1-flash-image-preview",
+            "name": "Nano Banana (Gemini 3.1 Flash Image)",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 131072,
+            "maxTokens": 32768
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "anthropic/claude-opus-4-6",
+        "fallbacks": []
+      },
+      "models": {
+        "anthropic/claude-opus-4-6": {
+          "alias": "Opus-4.6"
+        },
+        "google/gemini-3.1-flash-image-preview": {
+          "alias": "nanobana"
+        }
+      },
+      "workspace": "<your-openclaw-repo-root>/workspace"
+    },
+    "list": [
+      {
+        "id": "main",
+        "name": "Alpha",
+        "workspace": "<your-openclaw-repo-root>/workspace",
+        "model": {
+          "primary": "anthropic/claude-opus-4-6"
+        }
+      },
+      {
+        "id": "ploter",
+        "name": "达芬奇",
+        "workspace": "<your-openclaw-repo-root>/workspace_ploter",
+        "model": {
+          "primary": "anthropic/claude-opus-4-6"
+        }
+      },
+      {
+        "id": "writer",
+        "name": "吴梦知",
+        "workspace": "<your-openclaw-repo-root>/workspace_writer",
+        "model": {
+          "primary": "anthropic/claude-opus-4-6"
+        }
+      },
+      {
+        "id": "marketer",
+        "name": "雷布斯",
+        "workspace": "<your-openclaw-repo-root>/workspace_marketer",
+        "model": {
+          "primary": "anthropic/claude-opus-4-6"
+        }
+      }
+    ]
+  },
+  "tools": {
+    "profile": "full",
+    "web": {
+      "search": {
+        "provider": "gemini"
+      }
+    },
+    "sessions": {
+      "visibility": "all"
+    },
+    "agentToAgent": {
+      "enabled": true
+    }
+  },
+  "bindings": [
+    {
+      "agentId": "main",
+      "match": {
+        "channel": "feishu",
+        "accountId": "default"
+      }
+    },
+    {
+      "agentId": "ploter",
+      "match": {
+        "channel": "feishu",
+        "accountId": "ploter"
+      }
+    },
+    {
+      "agentId": "writer",
+      "match": {
+        "channel": "feishu",
+        "accountId": "writer"
+      }
+    },
+    {
+      "agentId": "marketer",
+      "match": {
+        "channel": "feishu",
+        "accountId": "marketer"
+      }
+    }
+  ],
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "hooks": {
+    "internal": {
+      "enabled": true,
+      "entries": {
+        "boot-md": {
+          "enabled": true
+        },
+        "bootstrap-extra-files": {
+          "enabled": true
+        },
+        "command-logger": {
+          "enabled": false
+        },
+        "session-memory": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "channels": {
+    "feishu": {
+      "enabled": true,
+      "appId": "<your-feishu-default-app-id>",
+      "appSecret": "<your-feishu-app-secret>",
+      "connectionMode": "websocket",
+      "domain": "feishu",
+      "groupPolicy": "open",
+      "accounts": {
+        "default": {},
+        "ploter": {
+          "appId": "<your-feishu-ploter-app-id>",
+          "appSecret": "<your-feishu-app-secret>",
+          "botName": "达芬奇",
+          "dmPolicy": "allowlist",
+          "allowFrom": [
+            "<your-feishu-open-id>"
+          ]
+        },
+        "writer": {
+          "appId": "<your-feishu-writer-app-id>",
+          "appSecret": "<your-feishu-app-secret>",
+          "botName": "吴梦知",
+          "dmPolicy": "allowlist",
+          "allowFrom": [
+            "<your-feishu-open-id>"
+          ]
+        },
+        "marketer": {
+          "appId": "<your-feishu-marketer-app-id>",
+          "appSecret": "<your-feishu-app-secret>",
+          "botName": "雷布斯",
+          "dmPolicy": "allowlist",
+          "allowFrom": [
+            "<your-feishu-open-id>"
+          ]
+        }
+      }
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback",
+    "auth": {
+      "mode": "token",
+      "token": "<your-gateway-token>"
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    },
+    "nodes": {
+      "denyCommands": [
+        "camera.snap",
+        "camera.clip",
+        "screen.record",
+        "contacts.add",
+        "calendar.add",
+        "reminders.add",
+        "sms.send"
+      ]
+    }
+  },
+  "plugins": {
+    "entries": {
+      "feishu": {
+        "enabled": true
+      }
+    },
+    "installs": {
+      "feishu": {
+        "source": "npm",
+        "spec": "@openclaw/feishu",
+        "installPath": "<your-openclaw-repo-root>/extensions/feishu",
+        "version": "2026.3.13",
+        "resolvedName": "@openclaw/feishu",
+        "resolvedVersion": "2026.3.13",
+        "resolvedSpec": "@openclaw/feishu@2026.3.13",
+        "integrity": "sha512-D5vPkgGZ9lfCQnDFlGrQN6NCSUYRgYW9k7amW3qlm9zBI4Sp+alRZVqLZ4yZ2eCXHjw9RVp/L75wjJ7NBQyfEw==",
+        "shasum": "39128ff918f8d3387331818cbe3f8b24a82e4c0d",
+        "resolvedAt": "2026-03-21T04:53:00.880Z",
+        "installedAt": "2026-03-21T04:53:14.411Z"
+      }
+    }
+  }
+}
